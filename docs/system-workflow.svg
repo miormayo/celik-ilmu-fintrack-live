@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 720" width="980" height="720" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="720" fill="#F8FAFC"/>
+  <rect width="980" height="52" fill="#0F172A"/>
+  <rect y="50" width="980" height="4" fill="#F59E0B"/>
+  <text x="26" y="32" fill="#FFFFFF" font-size="16" font-weight="700">CELIK ILMU FINTRACK — 2-ROLE SYSTEM WORKFLOW &amp; RECEIPT APPROVAL PROCESS</text>
+
+  <!-- Swimlane Backgrounds -->
+  <rect x="25" y="70" width="450" height="625" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="250" y="96" text-anchor="middle" fill="#1E3A8A" font-size="13" font-weight="700">ADMIN / FINANCE STAFF PORTAL (role: admin)</text>
+
+  <rect x="505" y="70" width="450" height="625" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="730" y="96" text-anchor="middle" fill="#065F46" font-size="13" font-weight="700">PARENT / GUARDIAN PORTAL (role: parent)</text>
+
+  <!-- START Node -->
+  <rect x="395" y="112" width="190" height="38" rx="19" fill="#0F172A"/>
+  <text x="490" y="136" text-anchor="middle" fill="#FDE68A" font-size="12.5" font-weight="700">START: LOGIN / REGISTER</text>
+
+  <!-- Arrows from Start -->
+  <path d="M 395 131 L 250 131 L 250 172" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 585 131 L 730 131 L 730 172" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Admin Step 1 -->
+  <rect x="75" y="175" width="350" height="60" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <text x="250" y="200" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">1. Manage Programs, Students &amp; Operating Expenses</text>
+  <text x="250" y="219" text-anchor="middle" fill="#64748B" font-size="10.5">Configure 3NF package fees, register students &amp; utility vouchers</text>
+
+  <path d="M 250 235 L 250 268" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Admin Step 2 -->
+  <rect x="75" y="272" width="350" height="60" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <text x="250" y="297" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">2. 1-Click Bulk / Single Monthly Invoice Generation</text>
+  <text x="250" y="316" text-anchor="middle" fill="#64748B" font-size="10.5">Auto-generates Yuran/&lt;Bulan&gt;/001 with status: UNPAID</text>
+
+  <!-- Cross-lane arrow: Invoice visible to Parent -->
+  <path d="M 425 302 L 550 302" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Parent Step 1 -->
+  <rect x="555" y="175" width="350" height="60" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  <text x="730" y="200" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">RoleMiddleware Security Isolation</text>
+  <text x="730" y="219" text-anchor="middle" fill="#64748B" font-size="10.5">View own children &amp; family invoices only (403 on Expenses/Reports)</text>
+
+  <path d="M 730 235 L 730 268" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Parent Step 2 -->
+  <rect x="555" y="272" width="350" height="60" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  <text x="730" y="297" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">3. View Monthly Fee Invoice &amp; Download Bill PDF</text>
+  <text x="730" y="316" text-anchor="middle" fill="#64748B" font-size="10.5">Official Receipt PDF remains LOCKED while Unpaid/Pending</text>
+
+  <path d="M 730 332 L 730 368" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Parent Step 3 -->
+  <rect x="555" y="372" width="350" height="60" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="730" y="397" text-anchor="middle" fill="#92400E" font-size="12" font-weight="700">4. Upload Bank / DuitNow Payment Proof (JPG/PDF)</text>
+  <text x="730" y="416" text-anchor="middle" fill="#78350F" font-size="10.5">Invoice &amp; Payment status updates to PENDING VERIFICATION</text>
+
+  <!-- Cross-lane arrow: Payment proof sent to Admin -->
+  <path d="M 555 402 L 430 402" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Admin Step 3 (Verification Gate) -->
+  <rect x="75" y="372" width="350" height="64" rx="8" fill="#1E3A8A"/>
+  <text x="250" y="397" text-anchor="middle" fill="#FDE68A" font-size="12.5" font-weight="700">5. Admin Payment Verification Gate</text>
+  <text x="250" y="417" text-anchor="middle" fill="#E2E8F0" font-size="10.5">Inspect uploaded slip -&gt; Click APPROVE or REJECT with reason</text>
+
+  <!-- Reject Loop back to Parent -->
+  <path d="M 425 422 L 490 422 L 490 452 L 730 452 L 730 435" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow)"/>
+  <text x="494" y="446" fill="#B91C1C" font-size="9.5" font-weight="700">If REJECTED (Re-upload)</text>
+
+  <!-- Approve arrow to Parent Step 4 & Admin Step 4 -->
+  <path d="M 250 436 L 250 486" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 250 462 L 730 462 L 730 486" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+  <text x="360" y="457" fill="#065F46" font-size="10" font-weight="700">If APPROVED (Status -&gt; PAID + Audit Trail Logged)</text>
+
+  <!-- Parent Step 4 -->
+  <rect x="555" y="490" width="350" height="64" rx="8" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+  <text x="730" y="515" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">6A. Official Receipt PDF + QR Code UNLOCKED</text>
+  <text x="730" y="535" text-anchor="middle" fill="#166534" font-size="10.5">Parent downloads verified A4 Official Receipt (Resit/&lt;Bulan&gt;/001)</text>
+
+  <!-- Admin Step 4 -->
+  <rect x="75" y="490" width="350" height="64" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <text x="250" y="515" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="700">6B. Live Chart.js Analytics &amp; 12-Month PnL Reports</text>
+  <text x="250" y="535" text-anchor="middle" fill="#64748B" font-size="10.5">SQL Eloquent aggregation + Export A4 Financial PDF &amp; Excel CSV</text>
+
+  <!-- Converge to END -->
+  <path d="M 250 554 L 250 632 L 405 632" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 730 554 L 730 632 L 575 632" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="410" y="613" width="160" height="38" rx="19" fill="#0F172A"/>
+  <text x="490" y="637" text-anchor="middle" fill="#34D399" font-size="12.5" font-weight="700">END / AUDIT SAVED</text>
+</svg>

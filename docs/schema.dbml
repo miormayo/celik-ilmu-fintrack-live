@@ -1,0 +1,133 @@
+// Celik Ilmu FinTrack - 3NF Database Schema (DBML for dbdiagram.io)
+
+Project celik_ilmu_fintrack {
+  database_type: 'MySQL'
+  Note: 'Financial, Fee Invoicing & Operating Expense Management System for Pusat Tuisyen Celik Ilmu MA & Mior'
+}
+
+Table users {
+  id bigint [pk, increment]
+  name varchar(150) [not null]
+  email varchar(150) [unique, not null]
+  phone varchar(25) [null]
+  address text [null]
+  role varchar(20) [not null, default: 'parent']
+  status varchar(20) [not null, default: 'active']
+  password varchar(255) [not null]
+  remember_token varchar(100) [null]
+  last_login_at timestamp [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table programs {
+  id bigint [pk, increment]
+  code varchar(30) [unique, not null]
+  name varchar(150) [not null]
+  description text [null]
+  base_fee decimal(10,2) [not null, default: 0.00]
+  tuition_fee decimal(10,2) [not null, default: 0.00]
+  is_active boolean [not null, default: true]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table students {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  program_id bigint [not null]
+  student_code varchar(30) [unique, not null]
+  full_name varchar(150) [not null]
+  ic_number varchar(20) [unique, not null]
+  school_name varchar(150) [null]
+  registered_date date [not null]
+  support_doc_path varchar(255) [null]
+  status varchar(20) [not null, default: 'active']
+  deleted_at timestamp [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table invoices {
+  id bigint [pk, increment]
+  invoice_no varchar(40) [unique, not null]
+  student_id bigint [not null]
+  billing_month varchar(7) [not null]
+  issue_date date [not null]
+  due_date date [not null]
+  base_amount decimal(10,2) [not null, default: 0.00]
+  tuition_amount decimal(10,2) [not null, default: 0.00]
+  overtime_amount decimal(10,2) [not null, default: 0.00]
+  total_amount decimal(10,2) [not null, default: 0.00]
+  status varchar(20) [not null, default: 'unpaid']
+  notes text [null]
+  deleted_at timestamp [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table payments {
+  id bigint [pk, increment]
+  receipt_no varchar(40) [unique, not null]
+  invoice_id bigint [not null]
+  submitted_by bigint [not null]
+  verified_by bigint [null]
+  amount_paid decimal(10,2) [not null]
+  payment_date date [not null]
+  payment_method varchar(40) [not null]
+  proof_file_path varchar(255) [null]
+  approval_status varchar(20) [not null, default: 'pending']
+  remarks text [null]
+  verified_at timestamp [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table expense_categories {
+  id bigint [pk, increment]
+  name varchar(120) [not null]
+  slug varchar(120) [unique, not null]
+  monthly_budget decimal(10,2) [not null, default: 0.00]
+  description varchar(255) [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table expenses {
+  id bigint [pk, increment]
+  expense_category_id bigint [not null]
+  recorded_by bigint [not null]
+  ref_no varchar(40) [unique, not null]
+  vendor_name varchar(150) [not null]
+  expense_date date [not null]
+  billing_month varchar(7) [not null]
+  amount decimal(10,2) [not null]
+  status varchar(20) [not null, default: 'paid']
+  receipt_image_path varchar(255) [null]
+  notes text [null]
+  deleted_at timestamp [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table activity_logs {
+  id bigint [pk, increment]
+  user_id bigint [null]
+  action varchar(60) [not null]
+  module varchar(60) [not null]
+  record_id bigint [null]
+  description varchar(255) [not null]
+  ip_address varchar(45) [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Ref: students.user_id > users.id [delete: cascade]
+Ref: students.program_id > programs.id [delete: restrict]
+Ref: invoices.student_id > students.id [delete: cascade]
+Ref: payments.invoice_id > invoices.id [delete: cascade]
+Ref: payments.submitted_by > users.id [delete: restrict]
+Ref: payments.verified_by > users.id [delete: set null]
+Ref: expenses.expense_category_id > expense_categories.id [delete: restrict]
+Ref: expenses.recorded_by > users.id [delete: restrict]
+Ref: activity_logs.user_id > users.id [delete: set null]
